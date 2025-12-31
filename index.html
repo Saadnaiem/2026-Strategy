@@ -1,259 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Mom and Baby Cover</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Habib Pharmacy - 2026 Category Strategy</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@500;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
     <style type="text/tailwindcss">
         @layer utilities {
             .ppt-slide {
-                @apply relative w-[1280px] min-h-[720px] mx-auto box-border overflow-hidden
+                @apply relative w-[1280px] h-[720px] mx-auto box-border overflow-hidden
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #0056b3;
+            --secondary-color: #008a42;
+            --accent-color: #ff5722;
+            --dark-blue: #002a4d;
+            --light-bg: #f8f9fa;
+            --text-dark: #1a202c;
+            --text-light: #4a5568;
+            --border-color: #e2e8f0;
+            --gradient-primary: linear-gradient(135deg, #0056b3 0%, #003366 100%);
+            --gradient-secondary: linear-gradient(135deg, #008a42 0%, #005c2b 100%);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f2f5;
+            color: var(--text-dark);
+            overflow: hidden; /* Hide scrollbars for the body */
+        }
+
+        .slide-container {
+            width: 100%;
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 40px;
+            scroll-snap-align: start;
+            background: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 600;
+            opacity: 0.6;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0; /* Start hidden */
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #008a42 0%, #004d25 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        
+        .title-slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/cubes.png'); /* Subtle texture */
+            opacity: 0.1;
+        }
+
+        .title-slide h1 {
+            font-size: 56px;
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .title-slide h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            font-weight: 300;
+            opacity: 0.95;
+        }
+
+        .title-slide .subtitle {
+            font-size: 20px;
+            margin-top: 30px;
+            font-weight: 500;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 24px;
+            border-radius: 50px;
+            display: inline-block;
+        }
+
+        .title-slide .date {
+            font-size: 16px;
+            margin-top: 15px;
+            opacity: 0.8;
+        }
+
+        /* Section Header Slides */
+        .section-header {
+            background: var(--gradient-secondary);
+            color: white;
+            text-align: center;
+        }
+
+        .section-header h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .section-header .section-icon {
+            font-size: 80px;
+            margin-bottom: 15px;
+            background: rgba(255,255,255,0.2);
+            width: 140px;
+            height: 140px;
+            line-height: 140px;
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Content Slides */
+        .content-slide h2 {
+            font-size: 32px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .content-slide h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .content-slide h3 {
+            font-size: 22px;
+            color: var(--dark-blue);
+            margin: 15px 0 10px 0;
+            font-weight: 600;
+        }
+
+        /* KPI Cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        .kpi-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            color: white;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+        }
+
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .kpi-card .kpi-value {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 8px 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .kpi-card .kpi-label {
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .kpi-card .kpi-trend {
+            font-size: 16px;
+            margin-top: 6px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.2);
+            padding: 3px 10px;
+            border-radius: 15px;
+            display: inline-block;
+        }
+
+        /* Chart Container */
+        .chart-container {
+            width: 100%;
+            max-width: 800px;
+            height: 350px;
+            margin: 20px auto;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+
+        .column {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary-color);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Insight Cards */
+        .insight-card {
+            background: linear-gradient(135deg, #FF6B35 0%, #FF8C61 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            margin: 15px auto;
+            max-width: 900px;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .insight-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+
+        .insight-card p {
+            font-size: 15px;
+            line-height: 1.4;
+            opacity: 0.95;
+        }
+
+        /* Bullet Points */
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+        .bullet-list li {
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: var(--light-bg);
+            border-left: 3px solid var(--secondary-color);
+            border-radius: 0 6px 6px 0;
+            font-size: 15px;
+            line-height: 1.4;
+            color: var(--text-dark);
+            transition: transform 0.2s;
+        }
+        
+        .bullet-list li:hover {
+            transform: translateX(5px);
+            background: #eefcf3;
+        }
+
+        .bullet-list li strong {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Competitive Matrix */
+        .competitive-matrix {
+            width: 100%;
+            max-width: 1000px;
+            margin: 20px auto;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .competitive-matrix th {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .competitive-matrix td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 13px;
+            color: var(--text-dark);
+        }
+        
+        .competitive-matrix tr:last-child td {
+            border-bottom: none;
+        }
+
+        .competitive-matrix tr:hover td {
+            background-color: #f8faff;
+        }
+
+        /* Strategy Pillars */
+        .strategy-pillars {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+
+        .pillar {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border-top: 4px solid var(--secondary-color);
+            transition: transform 0.3s;
+        }
+        
+        .pillar:hover {
+            transform: translateY(-5px);
+        }
+
+        .pillar h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--dark-blue);
+        }
+
+        .pillar p {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-light);
+        }
+
+        /* Building Blocks */
+        .building-blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        .block {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s;
+        }
+        
+        .block:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .block-icon {
+            font-size: 32px;
+            margin-right: 20px;
+            background: var(--light-bg);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .block-content h4 {
+            font-size: 18px;
+            color: var(--dark-blue);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .block-content p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* References Section */
+        .references {
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            border: 1px solid var(--border-color);
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .references h4 {
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .references ol {
+            margin-left: 15px;
+            font-size: 11px;
+            line-height: 1.4;
+            color: var(--text-light);
+        }
+
+        .references li {
+            margin-bottom: 3px;
+        }
+
+        .references a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .references a:hover {
+            text-decoration: underline;
+        }
+
+        /* Navigation */
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .nav-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.4);
+        }
+        
+        .nav-dot:hover {
+            background: var(--primary-color);
+            opacity: 0.7;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1001;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .slide {
+                padding: 40px;
+            }
+            
+            .kpi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .title-slide h1 { font-size: 50px; }
+            .title-slide h2 { font-size: 32px; }
+        }
+
+        @media print {
+            .slide {
+                page-break-after: always;
+                height: auto;
+                overflow: visible;
+            }
+            .slide-container {
+                overflow: visible;
+                height: auto;
             }
         }
     </style>
 </head>
 <body>
-    <div class="ppt-slide h-[720px]">
-        <img src="Mom%20and%20baby%20cover.png" alt="Mom and Baby Cover" class="w-[1280px] h-[720px] object-fill"/>
-        <div class="absolute top-8 right-10 w-[700px] h-[300px]">
-            <svg viewBox="0 0 700 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                <path id="curve" d="M 50,250 Q 350,50 650,250" fill="transparent"/>
-                <text width="700">
-                    <textPath href="#curve" startOffset="50%" text-anchor="middle" class="text-[60px] font-black fill-[#A8844A]" style="font-family: 'Montserrat', sans-serif; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.4)); letter-spacing: 0.05em;">
-                        2026 Category Plan
-                    </textPath>
-                </text>
-            </svg>
-        </div>
+    <div class="nav-dots" id="navDots"></div>
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn">Previous</button>
+        <button class="nav-btn" id="nextBtn">Next</button>
     </div>
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8"/>
-    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Mom & Baby - Market Analysis & Sizing</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style type="text/tailwindcss">
-        @layer utilities {
-            .ppt-slide {
-                @apply relative w-[1280px] min-h-[720px] mx-auto box-border overflow-hidden
-            }
-        }
-    </style>
-    <style>body {
-    font-family: "Poppins", sans-serif;
-    background: #f8f9fa
-    }
-.alhabib-green {
-    color: #2D7A3E
-    }
-.alhabib-blue {
-    color: #1E5A7A
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
-<body>
-    <div class="ppt-slide bg-white">
-        <!-- Al Habib Logo -->
-        <div class="absolute top-4 right-6 z-20">
-            <img src="https://z-cdn-media.chatglm.cn/files/744d8999-565d-4cf4-939e-a050e38352ae.png?auth_key=1867038603-eba561772e3c4d7282a092a9d4ef3e21-0-fe534472f92f0ee3c545d21882c951e9" alt="Al Habib Pharmacy Logo" class="h-14 w-auto"/>
+    <div class="slide-container">
+        
+        <!-- Slide 0: Cover Image -->
+        <div class="slide" style="padding: 0; background: black;">
+            <img src="Mom and baby cover.png" alt="Mom and Baby Cover" style="width: 100%; height: 100%; object-fit: cover;">
         </div>
 
-        <!-- Header -->
-        <div class="h-[90px] flex items-center px-16 border-b-4" style="border-color: #2D7A3E">
-            <div>
-                <h1 class="text-[42px] font-bold leading-none alhabib-green">Mom & Baby Category</h1>
-                <p class="text-[20px] text-gray-500 mt-1">Market Analysis & Market Sizing - Saudi Arabia</p>
+        <!-- Slide 1: Title -->
+        <div class="slide title-slide">
+            <img src="logo.png" alt="Al Habib Pharmacy Logo" style="max-width: 180px; margin-bottom: 20px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));">
+            <h1>Al Habib Pharmacy</h1>
+            <h2>2026 Category Plan & Strategy</h2>
+            <div class="subtitle">Mom & Baby | Personal Care</div>
+            <div style="margin-top: 25px; font-size: 28px; letter-spacing: 15px;">
+                💊 👶 💄 🧴
             </div>
+            <div class="date">Strategic Review & Growth Roadmap | January 2026</div>
         </div>
 
-        <!-- Main Content -->
-        <div class="flex h-[630px]">
-            <!-- Left Section -->
-            <div class="w-1/2 p-8 flex flex-col">
-                <h3 class="text-[28px] font-semibold alhabib-blue mb-4">Total Market Value (USD Billions)</h3>
-                <div class="flex-grow bg-gray-50 rounded-lg p-5 mb-4" style="height: 360px">
-                    <canvas id="marketChart"></canvas>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-gradient-to-br from-[#2D7A3E] to-[#1E5A7A] rounded-lg p-5 text-white">
-                        <div class="text-[16px] opacity-90 mb-2">Market CAGR 2024-2030</div>
-                        <div class="text-[52px] font-bold leading-none">5.58%</div>
-                    </div>
-                    <div class="bg-gray-50 rounded-lg p-5 border-2" style="border-color: #2D7A3E">
-                        <div class="text-[16px] text-gray-600 mb-2">Market Stage</div>
-                        <div class="text-[40px] font-bold" style="color: #2D7A3E;
-line-height: none">Mature</div>
-                        <div class="text-[14px] text-gray-600 mt-1">Consolidated</div>
-                    </div>
-                </div>
-            </div>
+        <!-- Slide 2: Section Header - Market Analysis -->
+        <div class="slide section-header" style="background: white; color: var(--dark-blue);">
+            <div class="section-icon" style="background: var(--light-bg);">📊</div>
+            <h1>Market Analysis<br>& Market Sizing</h1>
+        </div>
 
-            <!-- Right Section -->
-            <div class="w-1/2 p-8 flex flex-col">
-                <h3 class="text-[28px] font-semibold alhabib-blue mb-4">Market Segments 2024</h3>
-                <div class="flex-grow grid grid-cols-2 gap-4 mb-4">
-                    <div class="bg-gray-50 rounded-lg p-4 border-l-4" style="border-color: #E74C3C">
-                        <div class="text-[15px] text-gray-600 mb-2">Baby Healthcare</div>
-                        <div class="text-[36px] font-bold" style="color: #E74C3C;
-line-height: none">$5.38B</div>
-                        <div class="text-[14px] text-gray-600 mt-2">Medical care products</div>
-                    </div>
-                    <div class="bg-gray-50 rounded-lg p-4 border-l-4" style="border-color: #3498DB">
-                        <div class="text-[15px] text-gray-600 mb-2">Baby Care Products</div>
-                        <div class="text-[36px] font-bold" style="color: #3498DB;
-line-height: none">$1.49B</div>
-                        <div class="text-[14px] text-gray-600 mt-2">Essentials & accessories</div>
-                    </div>
-                    <div class="bg-gray-50 rounded-lg p-4 border-l-4" style="border-color: #9B59B6">
-                        <div class="text-[15px] text-gray-600 mb-2">Baby Food</div>
-                        <div class="text-[36px] font-bold" style="color: #9B59B6;
-line-height: none">$0.89B</div>
-                        <div class="text-[14px] text-gray-600 mt-2">Formula & nutrition</div>
-                    </div>
-                    <div class="bg-gray-50 rounded-lg p-4 border-l-4" style="border-color: #1ABC9C">
-                        <div class="text-[15px] text-gray-600 mb-2">Baby Toiletries</div>
-                        <div class="text-[36px] font-bold" style="color: #1ABC9C;
-line-height: none">$0.73B</div>
-                        <div class="text-[14px] text-gray-600 mt-2">Skin care & wipes</div>
+        <!-- Slide 3: Market Analysis & Sizing (New) -->
+        <div class="slide" style="padding: 0; display: flex; justify-content: center; align-items: center; background: #f8f9fa;">
+            <div class="w-full h-full bg-white flex flex-col">
+                <!-- Header -->
+                <div class="h-[100px] flex items-center px-16 border-b-2" style="border-color: #097969">
+                    <div>
+                        <h1 class="text-[36px] font-bold" style="color: #097969">Mom & Baby Category</h1>
+                        <p class="text-[16px] text-gray-500">Market Analysis & Sizing (2024-2026)</p>
                     </div>
                 </div>
 
-                <h3 class="text-[28px] font-semibold alhabib-blue mb-4">Growth Drivers</h3>
-                <div class="flex-grow space-y-3">
-                    <div class="flex items-start bg-white rounded-lg p-4 border-2 border-gray-200">
-                        <i class="material-icons text-[24px] mr-3" style="color: #E74C3C">child_care</i>
-                        <div class="flex-grow">
-                            <div class="text-[20px] font-semibold text-gray-800">High Birth Rate</div>
-                            <div class="text-[15px] text-gray-600 mt-1">Population growth & expanding customer base</div>
+                <!-- Main Content -->
+                <div class="flex-grow flex px-16 py-8">
+                    <!-- Left Section: Chart -->
+                    <div class="w-[45%] pr-6 flex flex-col">
+                        <div class="bg-white rounded-xl p-6 shadow-md border-2 h-[480px]" style="border-color: #e8e8e8">
+                            <canvas id="marketChart"></canvas>
                         </div>
                     </div>
 
-                    <div class="flex items-start bg-white rounded-lg p-4 border-2 border-gray-200">
-                        <i class="material-icons text-[24px] mr-3" style="color: #3498DB">favorite</i>
-                        <div class="flex-grow">
-                            <div class="text-[20px] font-semibold text-gray-800">Healthcare Awareness</div>
-                            <div class="text-[15px] text-gray-600 mt-1">Focus on quality, safety, and medical expertise</div>
+                    <!-- Right Section: Details -->
+                    <div class="w-[55%] pl-6 flex flex-col">
+                        <!-- Market Size -->
+                        <div class="grid grid-cols-3 gap-4 mb-6">
+                            <div class="bg-white rounded-lg p-4 shadow-sm border-2" style="border-color: #097969">
+                                <div class="text-[12px] text-gray-500 mb-1">2024</div>
+                                <div class="text-[28px] font-bold" style="color: #097969">SAR 8.2B</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm border-2" style="border-color: #097969">
+                                <div class="text-[12px] text-gray-500 mb-1">2025</div>
+                                <div class="text-[28px] font-bold" style="color: #097969">SAR 8.7B</div>
+                            </div>
+                            <div class="bg-white rounded-lg p-4 shadow-sm border-2" style="border-color: #097969">
+                                <div class="text-[12px] text-gray-500 mb-1">2026</div>
+                                <div class="text-[28px] font-bold" style="color: #097969">SAR 9.2B</div>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="flex items-start bg-white rounded-lg p-4 border-2 border-gray-200">
-                        <i class="material-icons text-[24px] mr-3" style="color: #9B59B6">workspace_premium</i>
-                        <div class="flex-grow">
-                            <div class="text-[20px] font-semibold text-gray-800">Premiumization</div>
-                            <div class="text-[15px] text-gray-600 mt-1">Shift to high-end, specialized, and premium products</div>
+                        <!-- Market Segments -->
+                        <div class="bg-white rounded-xl p-5 shadow-md border-2 mb-6" style="border-color: #e8e8e8">
+                            <div class="text-[14px] font-semibold mb-4" style="color: #2D7A3E">Market Segments 2026</div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full mr-3" style="background-color: #E74C3C"></div>
+                                    <div class="text-[16px] text-gray-700">Baby Healthcare</div>
+                                </div>
+                                <div class="text-[20px] font-bold" style="color: #E74C3C">36%</div>
+
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full mr-3" style="background-color: #2D7A3E"></div>
+                                    <div class="text-[16px] text-gray-700">Baby Care Products</div>
+                                </div>
+                                <div class="text-[20px] font-bold" style="color: #2D7A3E">29%</div>
+
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full mr-3" style="background-color: #097969"></div>
+                                    <div class="text-[16px] text-gray-700">Baby Food</div>
+                                </div>
+                                <div class="text-[20px] font-bold" style="color: #097969">22%</div>
+
+                                <div class="flex items-center">
+                                    <div class="w-2 h-2 rounded-full mr-3" style="background-color: #3498DB"></div>
+                                    <div class="text-[16px] text-gray-700">Baby Toiletries</div>
+                                </div>
+                                <div class="text-[20px] font-bold" style="color: #3498DB">9%</div>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="flex items-start bg-white rounded-lg p-4 border-2 border-gray-200">
-                        <i class="material-icons text-[24px] mr-3" style="color: #1ABC9C">devices</i>
-                        <div class="flex-grow">
-                            <div class="text-[20px] font-semibold text-gray-800">Omnichannel Experience</div>
-                            <div class="text-[15px] text-gray-600 mt-1">Seamless integration of online & offline channels</div>
+                        <!-- Growth Drivers -->
+                        <div class="bg-white rounded-xl p-5 shadow-md border-2 mb-4" style="border-color: #e8e8e8">
+                            <div class="text-[14px] font-semibold mb-3" style="color: #2D7A3E">Growth Drivers</div>
+                            <div class="space-y-3">
+                                <div class="flex items-center bg-gray-50 rounded-lg p-3">
+                                    <i class="material-icons text-[20px] mr-3" style="color: #E74C3C">child_care</i>
+                                    <div class="text-[14px] text-gray-700">High Birth Rate</div>
+                                </div>
+                                <div class="flex items-center bg-gray-50 rounded-lg p-3">
+                                    <i class="material-icons text-[20px] mr-3" style="color: #097969">favorite</i>
+                                    <div class="text-[14px] text-gray-700">Healthcare Awareness</div>
+                                </div>
+                                <div class="flex items-center bg-gray-50 rounded-lg p-3">
+                                    <i class="material-icons text-[20px] mr-3" style="color: #2D7A3E">workspace_premium</i>
+                                    <div class="text-[14px] text-gray-700">Premiumization</div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="flex items-start bg-white rounded-lg p-4 border-2 border-gray-200">
-                        <i class="material-icons text-[24px] mr-3" style="color: #F39C12">local_hospital</i>
-                        <div class="flex-grow">
-                            <div class="text-[20px] font-semibold text-gray-800">Medical Trust</div>
-                            <div class="text-[15px] text-gray-600 mt-1">Partnerships with hospitals and healthcare providers</div>
-                        </div>
-                    </div>
-
-                    <div class="flex items-start bg-white rounded-lg p-4 border-2 border-gray-200">
-                        <i class="material-icons text-[24px] mr-3" style="color: #E67E22">work</i>
-                        <div class="flex-grow">
-                            <div class="text-[20px] font-semibold text-gray-800">Working Moms</div>
-                            <div class="text-[15px] text-gray-600 mt-1">Convenience demand from dual-income households</div>
+                        <!-- Data Source -->
+                        <div class="bg-white rounded-xl p-4 shadow-sm border-2" style="border-color: #097969">
+                            <div class="flex items-center">
+                                <i class="material-icons text-[20px] mr-3" style="color: #097969">source</i>
+                                <div class="flex-grow">
+                                    <div class="text-[13px] font-semibold mb-1" style="color: #097969">Data Source</div>
+                                    <div class="text-[12px] text-gray-600">Euromonitor International, Statista, Saudi Arabia Ministry of Commerce</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
+            <script>
+                const ctx = document.getElementById('marketChart').getContext('2d');
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['2024', '2025', '2026'],
+                        datasets: [{
+                            label: 'Market Value (SAR Billions)',
+                            data: [8.2, 8.7, 9.2],
+                            backgroundColor: ['#E74C3C', '#2D7A3E', '#097969'],
+                            borderRadius: 8,
+                            barPercentage: 0.7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { 
+                                display: true, 
+                                position: 'top', 
+                                labels: {
+                                    font: { size: 12, family: 'Poppins', weight: '600' },
+                                    usePointStyle: true,
+                                    padding: 10,
+                                    color: '#666'
+                                }
+                            },
+                            tooltip: {
+                                enabled: true,
+                                backgroundColor: 'rgba(0, 0, 0, 0.9)',
+                                titleColor: '#333',
+                                titleFont: { size: 14, weight: '700', family: 'Poppins' },
+                                bodyFont: { size: 14, weight: '600', family: 'Poppins' },
+                                bodyColor: '#fff',
+                                padding: 14,
+                                cornerRadius: 8,
+                                displayColors: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return 'SAR ' + context.parsed.y.toFixed(1) + ' Billion';
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 10,
+                                grid: { color: 'rgba(0,0,0,0.05)' },
+                                ticks: {
+                                    font: { size: 12, weight: '600' },
+                                    callback: function(value) {
+                                        return 'SAR ' + value.toFixed(1) + 'B';
+                                    }
+                                },
+                                title: {
+                                    display: false
+                                }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { 
+                                    font: { size: 13, weight: '600' },
+                                    color: '#666'
+                                }
+                            }
+                        }
+                    }
+                });
+            </script>
         </div>
+
+        <!-- Slide 3: Mom & Baby Market Overview -->
+        <div class="slide content-slide">
+            <span class="slide-number">3</span>
+            <h2>📦 Mom & Baby Market - Saudi Arabia</h2>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);">
+                    <div class="kpi-label">2024 Market Value</div>
+                    <div class="kpi-value">$1.49B</div>
+                    <div class="kpi-trend">Base Year</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+                    <div class="kpi-label">2025 Market Value</div>
+                    <div class="kpi-value">$1.68B</div>
+                    <div class="kpi-trend">↑ +12.8%</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #A770EF 0%, #CF57FF 100%);">
+                    <div class="kpi-label">2026 Forecast</div>
+                    <div class="kpi-value">$1.90B</div>
+                    <div class="kpi-trend">↑ +13.1%</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="momBabyMarketChart"></canvas>
+            </div>
+
+            <div class="insight-card">
+                <h4>💡 Key Market Insight</h4>
+                <p>Saudi Arabia's baby care products market demonstrates strong growth trajectory with CAGR of 5.6% (2024-2030). Market maturity stage: <strong>Growth Phase</strong> - driven by rising healthcare awareness and premiumization trends.</p>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <ol>
+                    <li>Yahoo Finance (Oct 2025): "Saudi Arabia $2.06 Bn Baby Care Products Market Trends" - <a href="https://finance.yahoo.com/news/saudi-arabia-2-06-bn-081000737.html" target="_blank">View Source</a></li>
+                    <li>Expert Market Research: "Saudi Arabia Baby Healthcare Products Market" - Market valued at USD 5.38 Billion in 2025, CAGR 4.50% to 2035 - <a href="https://www.expertmarketresearch.com/reports/saudi-arabia-baby-healthcare-products-market" target="_blank">View Source</a></li>
+                    <li>TechSci Research (2025): "Saudi Arabia Baby Care Products Market Size & Share Report 2030F" - <a href="https://www.techsciresearch.com/report/saudi-arabia-baby-care-products-market/29035.html" target="_blank">View Source</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 4: Personal Care Market Overview -->
+        <div class="slide content-slide">
+            <span class="slide-number">4</span>
+            <h2>💄 Personal Care Market - Saudi Arabia</h2>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card" style="background: linear-gradient(135deg, #FC466B 0%, #3F5EFB 100%);">
+                    <div class="kpi-label">2024 Market Value</div>
+                    <div class="kpi-value">$4.6B</div>
+                    <div class="kpi-trend">Base Year</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="kpi-label">2025 Market Value</div>
+                    <div class="kpi-value">$6.8B</div>
+                    <div class="kpi-trend">↑ +47.8%</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);">
+                    <div class="kpi-label">2026 Forecast</div>
+                    <div class="kpi-value">$7.0B</div>
+                    <div class="kpi-trend">↑ +2.9%</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="personalCareMarketChart"></canvas>
+            </div>
+
+            <div class="insight-card">
+                <h4>💡 Key Market Insight</h4>
+                <p>Personal care market in Saudi Arabia showing robust expansion with CAGR of 3.5% (2025-2032). Market maturity stage: <strong>Mature Growth</strong> - characterized by premiumization, digital adoption, and health-wellness convergence.</p>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <ol>
+                    <li>PS Market Research (2025): "Saudi Arabian Beauty & Personal Care Products Market" - USD 6.8B in 2025, growing at 3.5% CAGR through 2032 - <a href="https://www.psmarketresearch.com/market-analysis/saudi-arabia-beauty-personal-care-products-market-report" target="_blank">View Source</a></li>
+                    <li>IMARC Group: "Saudi Arabia Beauty & Personal Care Market Forecast 2033" - USD 4.6B in 2024, CAGR 3.7% (2025-2033) - <a href="https://www.imarcgroup.com/saudi-arabia-beauty-personal-care-market" target="_blank">View Source</a></li>
+                    <li>Mordor Intelligence (Dec 2025): "Saudi Arabia Beauty & Personal Care Market Analysis" - Expected to reach USD 7.56B in 2025, CAGR 6.24% - <a href="https://www.mordorintelligence.com/industry-reports/saudi-arabia-beauty-and-personal-care-market" target="_blank">View Source</a></li>
+                    <li>Statista Market Forecast: "Beauty & Personal Care - Saudi Arabia" - Revenue of US$6.22bn in 2025, annual growth 3.43% (CAGR 2025-2029) - <a href="https://www.statista.com/outlook/cmo/beauty-personal-care/saudi-arabia" target="_blank">View Source</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 5: Market Growth Drivers -->
+        <div class="slide content-slide">
+            <span class="slide-number">5</span>
+            <h2>🚀 Market Growth Drivers</h2>
+            
+            <div class="two-column">
+                <div class="column">
+                    <h3 style="color: var(--primary-color);">👶 Mom & Baby Drivers</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Demographics:</strong> 1,547 births/day (1 every 56 seconds), though birth rates declining from 44/1000 in 1980 to 16/1000 in 2023</li>
+                        <li><strong>Population Growth:</strong> 34.6M in 2025, expected to reach 39.8M by 2030 (CAGR 2.0%)</li>
+                        <li><strong>Healthcare Awareness:</strong> 40% of consumers use healthcare apps/wearables for wellness tracking</li>
+                        <li><strong>Premiumization:</strong> Organic baby skincare growing at 19.5% CAGR, from $12.48M (2024) to $36.15M (2030)</li>
+                        <li><strong>Medical Trust:</strong> Hospital-endorsed products gaining preference among educated mothers</li>
+                    </ul>
+                </div>
+                
+                <div class="column">
+                    <h3 style="color: var(--secondary-color);">💅 Personal Care Drivers</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Working Population:</strong> Female workforce participation driving convenience demand</li>
+                        <li><strong>Urbanization:</strong> 85.17% urban population (2024), up from 82.74% (2013)</li>
+                        <li><strong>Digital Adoption:</strong> E-pharmacy market to reach $3.04B by 2033 (CAGR 12.1%)</li>
+                        <li><strong>Vision 2030:</strong> SAR 260B ($69B) government allocation for health & social development</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <ol>
+                    <li>Arab News (Dec 2025): "Saudi Arabia faces demographic shift as birth rates decline" - <a href="https://www.arabnews.com/node/2626340/business-economy" target="_blank">View Source</a></li>
+                    <li>Global Media Insight (May 2025): "Saudi Arabia Population Statistics 2025" - 1,547 births per day - <a href="https://www.globalmediainsight.com/blog/saudi-arabia-population-statistics/" target="_blank">View Source</a></li>
+                    <li>UNFPA: "Saudi Arabia Population 2025" - Total population 34.6M, 24% aged 0-14 - <a href="https://www.unfpa.org/data/world-population/SA" target="_blank">View Source</a></li>
+                    <li>PwC (Sep 2025): "Voice of the Consumer 2025: Saudi Arabia findings" - 40% use healthcare apps/wearables - <a href="https://www.pwc.com/m1/en/publications/voice-of-the-consumer-2025-saudi-arabia-findings.html" target="_blank">View Source</a></li>
+                    <li>IMARC Group: "Saudi Arabia E-Pharmacy Market Forecast 2033" - $969.3M (2024) to $3,037.5M (2033), CAGR 12.1% - <a href="https://www.imarcgroup.com/saudi-arabia-e-pharmacy-market" target="_blank">View Source</a></li>
+                    <li>IMARC Group: "Saudi Arabia Health & Wellness Market Report 2026-2034" - <a href="https://www.imarcgroup.com/saudi-arabia-health-wellness-market" target="_blank">View Source</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 6: Section Header - Competitive Landscape -->
+        <div class="slide section-header" style="background: white; color: var(--dark-blue);">
+            <div class="section-icon" style="background: var(--light-bg);">🏆</div>
+            <h1>Competitive<br>Landscape Analysis</h1>
+        </div>
+
+        <!-- Slide 7: Competitive Matrix -->
+        <div class="slide content-slide">
+            <span class="slide-number">7</span>
+            <h2>🎯 Competitive Positioning Matrix</h2>
+            
+            <table class="competitive-matrix">
+                <thead>
+                    <tr>
+                        <th>Competitor</th>
+                        <th>Market Share</th>
+                        <th>Store Count</th>
+                        <th>Positioning</th>
+                        <th>Key Strengths</th>
+                        <th>Weaknesses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Nahdi Medical</strong></td>
+                        <td>31%</td>
+                        <td>1,150+ (KSA+UAE)</td>
+                        <td>Premium Healthcare Leader</td>
+                        <td>Largest chain, brand trust, omnichannel, NahdiCare polyclinics integration</td>
+                        <td>Premium pricing may limit mass market penetration</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Al Dawaa (DMSCO)</strong></td>
+                        <td>20%</td>
+                        <td>900+</td>
+                        <td>Value & Accessibility</td>
+                        <td>Wide network, competitive pricing, strategic partnerships, insurance collaborations</td>
+                        <td>Lower premium perception, brand image vs Nahdi</td>
+                    </tr>
+                    <tr>
+                        <td><strong>United Pharmaceuticals</strong></td>
+                        <td>7%</td>
+                        <td>N/A</td>
+                        <td>Regional Player</td>
+                        <td>Regional presence, focused operations</td>
+                        <td>Limited scale, smaller network</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mumzworld</strong></td>
+                        <td>Specialized</td>
+                        <td>Online + Retail</td>
+                        <td>Mom & Baby Specialist</td>
+                        <td>350K+ SKUs, 6,500 brands, specialist expertise, owned by Saudi conglomerate</td>
+                        <td>Limited pharmacy-grade products, no Rx offering</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FirstCry Arabia</strong></td>
+                        <td>Emerging</td>
+                        <td>Online-first</td>
+                        <td>Digital Baby Retail</td>
+                        <td>Extensive product range, digital-native UX, parenting content</td>
+                        <td>No pharmacy credentials, limited healthcare trust</td>
+                    </tr>
+                    <tr style="background: #FFF9E6;">
+                        <td><strong>Al Habib Pharmacy</strong></td>
+                        <td>TBD</td>
+                        <td>Growing</td>
+                        <td>Healthcare-First Pharmacy</td>
+                        <td>Medical credibility, quality assurance, professional consultation</td>
+                        <td>Smaller network vs top 2, lower brand awareness</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="insight-card">
+                <h4>🎯 White Space Opportunity</h4>
+                <p><strong>Healthcare-Endorsed Mom & Baby Pharmacy:</strong> Position between Nahdi's premium positioning and Al Dawaa's value play, focusing on medical credibility + competitive pricing. Differentiate from specialty retailers (Mumzworld/FirstCry) through pharmacy-grade expertise and Rx integration.</p>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <ol>
+                    <li>ANB Capital (Sep 2025): "Saudi Arabia's Retail Pharmacy Sector" - Nahdi 31% market share, pharmacies hold 56.2% Mom & Baby market share - <a href="https://anbcapital.com.sa/documents/182269/0/Saudi+Retail+Pharmacy+Sector+-+Initiation+of+Coverage.pdf" target="_blank">View Source (PDF)</a></li>
+                    <li>Argaam Research (Mar 2024): "Nahdi is a well-known brand with 31% market share" - <a href="https://argaamplus.s3.amazonaws.com/ca7f502c-f583-4d85-87ec-b4856e557163.pdf" target="_blank">View Source (PDF)</a></li>
+                    <li>Statista: "Market share of leading pharmacy retailers Saudi Arabia 2020" - Nahdi 31%, Al Dawaa 20%, United Pharma 7% - <a href="https://www.statista.com/statistics/1381745/saudi-arabia-market-share-of-leading-pharmacy-retailers/" target="_blank">View Source</a></li>
+                    <li>SEDCO Holding: "Al Nahdi Pharmacy & Medical Company" - 1,150+ pharmacies in 144 cities (KSA+UAE) - <a href="https://sedco.com/en/story/nahdi-medical-company/" target="_blank">View Source</a></li>
+                    <li>Al-Dawaa Official: "Pharmacies Department" - 900+ branches with experienced pharmacists - <a href="https://www.al-dawaa.com.sa/en/Al-Dawaa/departments/pharmacies/" target="_blank">View Source</a></li>
+                    <li>Bloomberg (Jun 2021): "Saudi Group Buys Mumzworld" - Acquisition by Saudi conglomerate - <a href="https://www.bloomberg.com/news/articles/2021-06-28/saudi-group-buys-mumzworld-as-softbank-backed-rival-gains-ground" target="_blank">View Source</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 8: Competitive Strategy Insights -->
+        <div class="slide content-slide">
+            <span class="slide-number">8</span>
+            <h2>🔍 Competitive Strategies & Differentiators</h2>
+            
+            <div class="two-column">
+                <div class="column">
+                    <h3>🏪 Retail Pharmacy Leaders</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Nahdi:</strong> Premium positioning, medical trust through polyclinics, omnichannel leadership, 1,150+ stores providing ubiquitous access</li>
+                        <li><strong>Al Dawaa:</strong> Value-focused, insurance partnerships, strategic shift from network expansion to margin improvement</li>
+                        <li><strong>Strategy:</strong> High-footfall locations, residential penetration, subscription programs</li>
+                    </ul>
+                </div>
+                
+                <div class="column">
+                    <h3>🛒 Specialized Baby Retail</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Mumzworld:</strong> 350K SKUs from 6,500 brands, lifestyle-oriented, parenting community</li>
+                        <li><strong>FirstCry:</strong> Digital-first, expert-validated content, maternity-to-kids lifecycle</li>
+                        <li><strong>Strategy:</strong> Wide assortment, lifestyle branding, content marketing, convenience delivery</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>🌐 E-Commerce & Omnichannel Trends</h3>
+            <div class="insight-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <h4>💻 Digital Transformation Wave</h4>
+                <p><strong>E-pharmacy market exploding:</strong> $969M (2024) → $3.04B (2033) at 12.1% CAGR. 91% of Saudi consumers shop online. Pharmacy retail market overall growing from $30.32B (2025) to $67.30B (2035) at 8.3% CAGR. Digital-first players and traditional pharmacies with omnichannel capabilities gaining significant advantage.</p>
+            </div>
+
+            <div class="references">
+                <h4>📚 References</h4>
+                <ol>
+                    <li>Business Wire (Nov 2025): "Saudi Arabia Pharmacy Retail Market Report 2025-2030" - Expansion of online pharmacies as prominent trend - <a href="https://www.businesswire.com/news/home/20251124396024/en/" target="_blank">View Source</a></li>
+                    <li>Expert Market Research: "Saudi Arabia Pharmacy Retail Market" - $30.32B (2025) to $67.30B (2035), CAGR 8.30% - <a href="https://www.expertmarketresearch.com/reports/saudi-arabia-pharmacy-retail-market" target="_blank">View Source</a></li>
+                    <li>Business Wire (Oct 2025): "Saudi Arabia E-Pharmacy Market" - $923.56M (2024) to $2.10B (2030), rising CAGR - <a href="https://www.businesswire.com/news/home/20251024938836/en/" target="_blank">View Source</a></li>
+                    <li>Saudi Market Research (Oct 2025): "Digital Boom in Saudi E-commerce Market" - 91% online shoppers, 40% cross-border sales - <a href="https://saudimarketresearchconsulting.com/insights/articles/saudi-e-commerce-market-accelerates-toward-a-digital-future" target="_blank">View Source</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 9: Section Header - Al Habib Performance -->
+        <div class="slide section-header">
+            <div class="section-icon">📈</div>
+            <h1>Al Habib Pharmacy<br>Category Performance</h1>
+        </div>
+
+        <!-- Slide 10: Category Performance Overview -->
+        <div class="slide content-slide">
+            <span class="slide-number">10</span>
+            <h2>📊 2024-2025 Performance Review</h2>
+            
+            <div class="kpi-grid">
+                <div class="kpi-card" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);">
+                    <div class="kpi-label">Mom & Baby 2024</div>
+                    <div class="kpi-value">13.5M SAR</div>
+                    <div class="kpi-trend">Base Year</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+                    <div class="kpi-label">Mom & Baby 2025</div>
+                    <div class="kpi-value">17.3M SAR</div>
+                    <div class="kpi-trend">↑ +28.1%</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #A770EF 0%, #CF57FF 100%);">
+                    <div class="kpi-label">Mom & Baby Target 2026</div>
+                    <div class="kpi-value">27.7M SAR</div>
+                    <div class="kpi-trend">🎯 +60% Required</div>
+                </div>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card" style="background: linear-gradient(135deg, #FC466B 0%, #3F5EFB 100%);">
+                    <div class="kpi-label">Personal Care 2024</div>
+                    <div class="kpi-value">20.5M SAR</div>
+                    <div class="kpi-trend">Base Year</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                    <div class="kpi-label">Personal Care 2025</div>
+                    <div class="kpi-value">25.2M SAR</div>
+                    <div class="kpi-trend">↑ +22.9%</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #fc4a1a 0%, #f7b733 100%);">
+                    <div class="kpi-label">Personal Care Target 2026</div>
+                    <div class="kpi-value">39.0M SAR</div>
+                    <div class="kpi-trend">🎯 +55% Required</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="alHabibPerformanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Slide 11: Subcategory Deep Dive -->
+        <div class="slide content-slide">
+            <span class="slide-number">11</span>
+            <h2>🔬 Subcategory Performance Analysis</h2>
+            
+            <h3 style="color: #FF6B6B;">👶 Mom & Baby Subcategories</h3>
+            <div class="chart-container" style="height: 400px;">
+                <canvas id="momBabySubcategoryChart"></canvas>
+            </div>
+
+            <h3 style="color: #3F5EFB; margin-top: 40px;">💅 Personal Care Subcategories</h3>
+            <div class="chart-container" style="height: 400px;">
+                <canvas id="personalCareSubcategoryChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Slide 12: Growth Gap Analysis -->
+        <div class="slide content-slide">
+            <span class="slide-number">12</span>
+            <h2>📉 Gap-to-Target Analysis</h2>
+            
+            <div class="two-column">
+                <div class="column">
+                    <h3 style="color: #FF6B6B;">👶 Mom & Baby</h3>
+                    <ul class="bullet-list">
+                        <li><strong>2025 Actual:</strong> 17.3M SAR</li>
+                        <li><strong>2026 Target:</strong> 27.7M SAR</li>
+                        <li><strong>Gap to Close:</strong> 10.4M SAR</li>
+                        <li><strong>Growth Required:</strong> +60.1%</li>
+                    </ul>
+                    <div class="insight-card" style="margin-top: 20px;">
+                        <h4>🎯 Growth Focus</h4>
+                        <p><strong>Baby Nutrition</strong> (58% of category) must drive 50%+ of growth. Expand diapers & toiletries and baby accessories.</p>
+                    </div>
+                </div>
+                
+                <div class="column">
+                    <h3 style="color: #3F5EFB;">💅 Personal Care</h3>
+                    <ul class="bullet-list">
+                        <li><strong>2025 Actual:</strong> 25.2M SAR</li>
+                        <li><strong>2026 Target:</strong> 39.0M SAR</li>
+                        <li><strong>Gap to Close:</strong> 13.8M SAR</li>
+                        <li><strong>Growth Required:</strong> +54.8%</li>
+                    </ul>
+                    <div class="insight-card" style="margin-top: 20px; background: linear-gradient(135deg, #3F5EFB 0%, #FC466B 100%);">
+                        <h4>🎯 Growth Focus</h4>
+                        <p><strong>Oral Care + Bath & Body</strong> (65% of category) must deliver balanced growth. Premium lady care expansion critical.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="gapAnalysisChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Slide 13: Section Header - Strategy -->
+        <div class="slide section-header">
+            <div class="section-icon">🎯</div>
+            <h1>2026 Category<br>Strategy</h1>
+        </div>
+
+        <!-- Slide 14: Strategic Framework -->
+        <div class="slide content-slide">
+            <span class="slide-number">14</span>
+            <h2>🏛️ Strategic Framework 2026</h2>
+            
+            <div class="strategy-pillars">
+                <div class="pillar">
+                    <h4>🎯 Category Role</h4>
+                    <p><strong>Mom & Baby:</strong> transform from convenience to routine Category<br>Build trust, Build transaction , Generate cash, lifecycle lock-in</p>
+                    <p style="margin-top: 15px;"><strong>Personal Care:</strong> Routine Category<br>Drive frequency, basket size, loyalty</p>
+                </div>
+                
+                <div class="pillar">
+                    <h4>👥 Shopper Mission</h4>
+                    <p><strong>Mom & Baby:</strong> Research-driven purchase<br>Safety, quality, expert advice</p>
+                    <p style="margin-top: 15px;"><strong>Personal Care:</strong> Convenience + Value<br>Replenishment, discovery, self-care</p>
+                </div>
+                
+                <div class="pillar">
+                    <h4>💎 Premium vs Mass Mix</h4>
+                    <p><strong>Target Mix:</strong><br>Premium: 40% | Mass: 60%</p>
+                    <p style="margin-top: 15px;">Good-Better-Best architecture across all subcategories</p>
+                </div>
+                
+                <div class="pillar">
+                    <h4>🏥 Healthcare Positioning</h4>
+                    <p><strong>Trust-Led Strategy:</strong><br>Medical endorsement, pharmacist consultation, quality assurance</p>
+                    <p style="margin-top: 15px;">Professional guidance differentiates from pure retail</p>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin-top: 50px; color: var(--dark-blue);">Strategic Transformation 2026</h3>
+            <div class="two-column" style="margin-top: 30px;">
+                <div class="column" style="background: #FFF3F3; border-left-color: #FF6B6B;">
+                    <h4 style="color: #FF6B6B;">From ❌</h4>
+                    <ul class="bullet-list">
+                        <li>Convenience store mindset</li>
+                        <li>Transactional relationships</li>
+                        <li>Shelf-selling approach</li>
+                        <li>One-size-fits-all assortment</li>
+                        <li>Price-only competition</li>
+                    </ul>
+                </div>
+                
+                <div class="column" style="background: #F0FFF4; border-left-color: #00A651;">
+                    <h4 style="color: #00A651;">To ✅</h4>
+                    <ul class="bullet-list">
+                        <li>Healthcare destination</li>
+                        <li>Lifecycle management & relationship</li>
+                        <li>Solution-based selling</li>
+                        <li>Curated, medically-endorsed range</li>
+                        <li>Value through expertise + quality</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 15: Section Header - Tactics -->
+        <div class="slide section-header">
+            <div class="section-icon">⚙️</div>
+            <h1>Category Tactics<br>& Execution</h1>
+        </div>
+
+        <!-- Slide 16: Assortment Strategy -->
+        <div class="slide content-slide">
+            <span class="slide-number">16</span>
+            <h2>📦 Assortment Strategy</h2>
+            
+            <div class="two-column">
+                <div class="column">
+                    <h3>🎯 SKU Architecture</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Core SKUs (60%):</strong> Top selling, must-have items, year-round availability</li>
+                        <li><strong>Growth SKUs (25%):</strong> Premium brands, innovation, category expansion</li>
+                        <li><strong>Innovation SKUs (15%):</strong> New launches, exclusives, trend testing</li>
+                    </ul>
+                </div>
+                
+                <div class="column">
+                    <h3>🏆 Brand Mix Strategy</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Global Leaders:</strong> Johnson's, Pampers, P&G, L'Oréal, Unilever</li>
+                        <li><strong>Medical Brands:</strong> Mustela, Cetaphil, La Roche-Posay</li>
+                        <li><strong>Regional Favorites:</strong> Locally relevant brands</li>
+                        <li><strong>Exclusive Launches:</strong> First-to-market advantage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>📊 Assortment Actions 2026</h3>
+            <div class="building-blocks">
+                <div class="block">
+                    <div class="block-icon">➕</div>
+                    <div class="block-content">
+                        <h4>Gap Filling</h4>
+                        <p>Add premium baby nutrition (organic formulas), expand lady care premium segment, introduce men's grooming essentials</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">✂️</div>
+                    <div class="block-content">
+                        <h4>Rationalization</h4>
+                        <p>Eliminate slow-moving SKUs , consolidate duplicate offerings, optimize pack sizes</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">⭐</div>
+                    <div class="block-content">
+                        <h4>Exclusives</h4>
+                        <p>FTM ( IFirst To Market ), exclusive brands per category, medical-backed product lines, pharmacist and doctors recommended kits</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">🔬</div>
+                    <div class="block-content">
+                        <h4>Medical Endorsement</h4>
+                        <p>"Pharmacist Approved" badge program, hospital-grade product selection, pediatrician-endorsed baby range</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: Pricing Strategy -->
+        <div class="slide content-slide">
+            <span class="slide-number">17</span>
+            <h2>💰 Pricing Strategy</h2>
+            
+            <div class="insight-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+                <h4>🎯 Pricing Objective</h4>
+                <p>Position between Nahdi and Al Dawaa's value pricing. Match market on traffic drivers, premium on differentiated/exclusive items.</p>
+            </div>
+
+            <h3>🏗️ Price Architecture: Good-Better-Best</h3>
+            <table class="competitive-matrix" style="margin-top: 20px;">
+                <thead>
+                    <tr>
+                        <th>Tier</th>
+                        <th>Price Position</th>
+                        <th>SKU Mix</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Good</strong></td>
+                        <td>Entry Price Point</td>
+                        <td>25%</td>
+                        <td>Price competitiveness, traffic generation</td>
+                        <td>Basic diapers, standard wipes, mass oral care</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Better</strong></td>
+                        <td>Mid-tier Value</td>
+                        <td>50%</td>
+                        <td>Core assortment, everyday needs, trusted brands</td>
+                        <td>Pampers, J&J baby care, Oral-B, Dove</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Best</strong></td>
+                        <td>Premium</td>
+                        <td>25%</td>
+                        <td>Margin expansion, premiumization, differentiation</td>
+                        <td>Mustela, organic formulas, La Roche-Posay</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 40px;">💡 Tactical Pricing Actions</h3>
+            <div class="two-column">
+                <div class="column">
+                    <h4>🔥 Price Investment SKUs</h4>
+                    <ul class="bullet-list">
+                        <li>Top 20 KVIs (Known Value Items) per category</li>
+                        <li>Match or beat Al Dawaa on traffic drivers</li>
+                        <li>Premium diapers, baby nutrition, oral care</li>
+                        <li>Monthly competitive price audit</li>
+                    </ul>
+                </div>
+                
+                <div class="column">
+                    <h4>📈 Margin Expansion SKUs</h4>
+                    <ul class="bullet-list">
+                        <li>Exclusive medical-backed brands (+20-30% margin)</li>
+                        <li>Premium baby care (+15-25% margin)</li>
+                        <li>Gift sets & bundled solutions (+25-35% margin)</li>
+                        <li>Private label opportunity (Future phase)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Promotional Strategy -->
+        <div class="slide content-slide">
+            <span class="slide-number">18</span>
+            <h2>🎁 Promotional Strategy 2026</h2>
+            
+            <h3>📅 Annual Promotional Calendar</h3>
+            <table class="competitive-matrix">
+                <thead>
+                    <tr>
+                        <th>Period</th>
+                        <th>Theme</th>
+                        <th>Focus Categories</th>
+                        <th>Mechanics</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Q1</strong></td>
+                        <td>New Year Health & Wellness</td>
+                        <td>Personal Care, Oral Care, Lady Care</td>
+                        <td>Buy 2 Get 1 Free, 20-30% off premium</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q2</strong></td>
+                        <td>Mother's Day & Family</td>
+                        <td>Mom Care, Baby Nutrition, Gift Sets</td>
+                        <td>Bundles, Gift with Purchase, Loyalty Points 2X</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q3</strong></td>
+                        <td>Back to School & Ramadan</td>
+                        <td>Kids Care, Family Packs, Hygiene</td>
+                        <td>Family bundles, Subscription offers, Mega packs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Q4</strong></td>
+                        <td>Winter Care & Year-End</td>
+                        <td>Baby Toiletries, Skincare, Holiday Gifts</td>
+                        <td>Gift sets, End-of-year clearance, New arrivals preview</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="margin-top: 40px;">🔄 Continuity & Subscription Programs</h3>
+            <div class="building-blocks">
+                <div class="block">
+                    <div class="block-icon">📦</div>
+                    <div class="block-content">
+                        <h4>Diaper Subscription Club</h4>
+                        <p>Monthly auto-delivery, 10% discount, size adjustment as baby grows, free delivery, cancel anytime</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">🍼</div>
+                    <div class="block-content">
+                        <h4>Formula Subscription</h4>
+                        <p>Stage-appropriate formula, 15% savings, pharmacist consultation, flexible delivery schedule</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">💄</div>
+                    <div class="block-content">
+                        <h4>Personal Care Replenishment</h4>
+                        <p>Customizable packs (oral care, hair care, skincare), 12% discount, reminder notifications</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">👶</div>
+                    <div class="block-content">
+                        <h4>Lifecycle Bundles</h4>
+                        <p>Newborn kit, 6-month essentials, toddler transition pack, pregnancy care bundle - curated by pharmacists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 19: Visual Merchandising -->
+        <div class="slide content-slide">
+            <span class="slide-number">19</span>
+            <h2>🎨 Display & Visual Merchandising</h2>
+            
+            <div class="two-column">
+                <div class="column">
+                    <h3>🏪 In-Store Strategy</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Dedicated Mom & Baby Zone:</strong> Welcoming, consultation area</li>
+                        <li><strong>Solution-Based Displays:</strong> Age-stage navigation (0-3M, 3-6M, etc.), problem-solution sets</li>
+                        <li><strong>Hot Zones:</strong> Entrance endcaps for high-velocity items, checkout for impulse (wipes, travel sizes)</li>
+                        <li><strong>Cross-Merchandising:</strong> Baby nutrition + feeding accessories, bath products + toys</li>
+                        <li><strong>Medical Credibility:</strong> "Pharmacists and Doctors Recommended" shelf talkers, educational content</li>
+                    </ul>
+                </div>
+                
+                <div class="column">
+                    <h3>💻 Online Strategy</h3>
+                    <ul class="bullet-list">
+                        <li><strong>Intuitive Navigation:</strong> Shop by Age, Shop by Need, Shop by Brand filters</li>
+                        <li><strong>Educational Content:</strong> Buying guides, age-appropriate recommendations, ingredient glossary</li>
+                        <li><strong>Personalization:</strong> Baby age input → curated recommendations, reminder notifications</li>
+                        <li><strong>Virtual Consultation:</strong> Chat with pharmacist, video consultations for new moms</li>
+                        <li><strong>Conversion Optimization:</strong> Bundles, frequently bought together, reviews & ratings</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="insight-card" style="margin-top: 30px;">
+                <h4>🎯 Merchandising Principles</h4>
+                <p><strong>Make it Easy:</strong> Clear signage, logical flow | <strong>Make it Trustworthy:</strong> Medical endorsements, quality cues | <strong>Make it Educational:</strong> Help customers make informed choices | <strong>Make it Shoppable:</strong> Accessible displays, online filters, fast checkout</p>
+            </div>
+        </div>
+
+        <!-- Slide: Baby Strollers Image -->
+        <div class="slide" style="background: black;">
+            <img src="baby strollers.png" alt="Baby Strollers" style="max-width: 80%; max-height: 80%; object-fit: contain;">
+        </div>
+
+        <!-- Slide: Baby Diapers Floor Stand Image -->
+        <div class="slide" style="background: black;">
+            <img src="baby diapers floor stand.png" alt="Baby Diapers Floor Stand" style="max-width: 80%; max-height: 80%; object-fit: contain;">
+        </div>
+
+        <!-- Slide: Baby Feeding and Strollers Image -->
+        <div class="slide" style="background: black;">
+            <img src="baby feeding and strollers -3.png" alt="Baby Feeding and Strollers" style="max-width: 80%; max-height: 80%; object-fit: contain;">
+        </div>
+
+        <!-- Slide: Baby Feeding Comfort Zone Image -->
+        <div class="slide" style="background: black;">
+            <img src="baby feeding comfort zone -2.png" alt="Baby Feeding Comfort Zone" style="max-width: 80%; max-height: 80%; object-fit: contain;">
+        </div>
+
+        <!-- Slide: Baby Feeding and Strollers and Diapers Image -->
+        <div class="slide" style="background: black;">
+            <img src="baby feeding and strollers and diapers.png" alt="Baby Feeding and Strollers and Diapers" style="max-width: 80%; max-height: 80%; object-fit: contain;">
+        </div>
+
+        <!-- Slide: Baby Feeding Comfort Zone Image (New) -->
+        <div class="slide" style="background: black;">
+            <img src="baby feeding comfort zone.png" alt="Baby Feeding Comfort Zone" style="max-width: 80%; max-height: 80%; object-fit: contain;">
+        </div>
+
+        <!-- Slide 20: Section Header - JBP -->
+        <div class="slide section-header">
+            <div class="section-icon">🤝</div>
+            <h1>Joint Business Planning<br>with Key Vendors</h1>
+        </div>
+
+        <!-- Slide 21: JBP Framework -->
+        <div class="slide content-slide">
+            <span class="slide-number">21</span>
+            <h2>🤝 Joint Business Planning Framework</h2>
+            
+            <h3>🎯 JBP Objectives 2026</h3>
+            <div class="two-column">
+                <div class="column">
+                    <h4>🎯 Al Habib Goals</h4>
+                    <ul class="bullet-list">
+                        <li>Secure growth funding to close 10.4M + 13.8M SAR gap</li>
+                        <li>Exclusive product launches & first-to-market advantage</li>
+                        <li>Co-funded marketing campaigns (Q1-Q4)</li>
+                        <li>Enhanced trade terms for volume commitments</li>
+                        <li>Joint innovation pipeline visibility</li>
+                    </ul>
+                </div>
+                
+                <div class="column">
+                    <h4>🏢 Vendor Benefits</h4>
+                    <ul class="bullet-list">
+                        <li>Growing retail partner in high-growth categories</li>
+                        <li>Medical channel credibility & pharmacist endorsement</li>
+                        <li>Data sharing: sales trends, consumer insights</li>
+                        <li>Premium brand positioning support</li>
+                        <li>Pilot platform for new product testing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">🏆 Vendor Segmentation & Approach</h3>
+            <table class="competitive-matrix">
+                <thead>
+                    <tr>
+                        <th>Tier</th>
+                        <th>Vendors</th>
+                        <th>Relationship Type</th>
+                        <th>JBP Focus Areas</th>
+                        <th>Expected Funding</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Strategic Partners</strong></td>
+                        <td>P&G, Kimberly-Clark, Johnson & Johnson, Nestlé</td>
+                        <td>Annual JBP, Quarterly Reviews</td>
+                        <td>Growth incentives, exclusives, co-marketing, innovation first launch</td>
+                        <td>15-20% of growth funding</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Growth Partners</strong></td>
+                        <td>L'Oréal, Unilever, Philips Avent, Mustela, Beiersdorf</td>
+                        <td>Bi-annual JBP</td>
+                        <td>Category development, premium positioning, activation support</td>
+                        <td>10-15% of growth funding</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tactical Partners</strong></td>
+                        <td>Regional brands, smaller players</td>
+                        <td>Transactional, Campaign-based</td>
+                        <td>Promotional funding, visibility support</td>
+                        <td>5-8% of growth funding</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="building-blocks" style="margin-top: 40px;">
+                <div class="block">
+                    <div class="block-icon">💰</div>
+                    <div class="block-content">
+                        <h4>Growth Incentives</h4>
+                        <p>Volume rebates tied to 60% Mom & Baby and 55% Personal Care growth targets, tier achievement bonuses</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">📢</div>
+                    <div class="block-content">
+                        <h4>Co-Marketing Investment</h4>
+                        <p>50/50 split on major campaigns, vendor-funded education programs, in-store activation support</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">🚀</div>
+                    <div class="block-content">
+                        <h4>Exclusive Launches</h4>
+                        <p>3-6 month exclusivity windows, premium product ranges, medical-grade line extensions</p>
+                    </div>
+                </div>
+                
+                <div class="block">
+                    <div class="block-icon">📊</div>
+                    <div class="block-content">
+                        <h4>Data Collaboration</h4>
+                        <p>Monthly sales reports, consumer insights sharing, demand forecasting alignment, inventory optimization</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 22: Section Header - Building Blocks -->
+        <div class="slide section-header">
+            <div class="section-icon">🏗️</div>
+            <h1>2026 Growth<br>Building Blocks</h1>
+        </div>
+
+        <!-- Slide 23: Building Blocks Summary -->
+        <div class="slide content-slide">
+            <span class="slide-number">23</span>
+            <h2>🏗️ How We Reach 2026 Targets</h2>
+            
+            <div class="chart-container">
+                <canvas id="buildingBlocksChart"></canvas>
+            </div>
+
+            <h3 style="margin-top: 40px;">📊 Building Block Details</h3>
+            <table class="competitive-matrix">
+                <thead>
+                    <tr>
+                        <th>Building Block</th>
+                        <th>Mom & Baby Impact</th>
+                        <th>Personal Care Impact</th>
+                        <th>Key Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>1. Volume Growth</strong></td>
+                        <td>+3.5M SAR</td>
+                        <td>+5.0M SAR</td>
+                        <td>Traffic generation, subscription programs, basket size expansion</td>
+                    </tr>
+                    <tr>
+                        <td><strong>2. Price & Mix</strong></td>
+                        <td>+2.1M SAR</td>
+                        <td>+3.0M SAR</td>
+                        <td>Premiumization, Good-Better-Best ladder, trading up initiatives</td>
+                    </tr>
+                    <tr>
+                        <td><strong>3. Assortment Expansion</strong></td>
+                        <td>+1.8M SAR</td>
+                        <td>+2.5M SAR</td>
+                        <td>Gap filling, exclusive launches, innovation SKUs</td>
+                    </tr>
+                    <tr>
+                        <td><strong>4. Promo Effectiveness</strong></td>
+                        <td>+1.2M SAR</td>
+                        <td>+1.5M SAR</td>
+                        <td>Targeted promotions, loyalty programs, bundle optimization</td>
+                    </tr>
+                    <tr>
+                        <td><strong>5. Vendor Funding</strong></td>
+                        <td>+1.0M SAR</td>
+                        <td>+0.8M SAR</td>
+                        <td>JBP execution, growth incentives, co-marketing campaigns</td>
+                    </tr>
+                    <tr>
+                        <td><strong>6. Conversion Uplift</strong></td>
+                        <td>+0.8M SAR</td>
+                        <td>+1.0M SAR</td>
+                        <td>Enhanced merchandising, online optimization, pharmacist consultation</td>
+                    </tr>
+                    <tr style="background: #E8F5E9; font-weight: 600;">
+                        <td><strong>TOTAL</strong></td>
+                        <td><strong>+10.4M SAR (60%)</strong></td>
+                        <td><strong>+13.8M SAR (55%)</strong></td>
+                        <td><strong>Integrated Execution</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Slide 24: Executive Summary Dashboard -->
+        <div class="slide content-slide">
+            <span class="slide-number">24</span>
+            <h2>📊 Executive Summary Dashboard</h2>
+            
+            <div class="kpi-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="kpi-card" style="background: linear-gradient(135deg, #FF6B6B 0%, #FF8E53 100%);">
+                    <div class="kpi-label">Total 2025 Sales</div>
+                    <div class="kpi-value">42.5M</div>
+                    <div class="kpi-trend">SAR</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #4ECDC4 0%, #44A08D 100%);">
+                    <div class="kpi-label">Total 2026 Target</div>
+                    <div class="kpi-value">66.7M</div>
+                    <div class="kpi-trend">SAR</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #A770EF 0%, #CF57FF 100%);">
+                    <div class="kpi-label">Total Growth Required</div>
+                    <div class="kpi-value">+57%</div>
+                    <div class="kpi-trend">24.2M SAR Gap</div>
+                </div>
+                <div class="kpi-card" style="background: linear-gradient(135deg, #FC466B 0%, #3F5EFB 100%);">
+                    <div class="kpi-label">Market Opportunity</div>
+                    <div class="kpi-value">$9.0B</div>
+                    <div class="kpi-trend">2026F Combined</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 50px; text-align: center;">🎯 Strategic Priorities 2026</h3>
+            <div class="strategy-pillars" style="grid-template-columns: repeat(3, 1fr); margin-top: 30px;">
+                <div class="pillar">
+                    <h4>1️⃣ Medical Trust</h4>
+                    <p>Build healthcare-first positioning through pharmacist expertise, medical endorsements, quality assurance</p>
+                </div>
+                
+                <div class="pillar">
+                    <h4>2️⃣ Omnichannel Excellence</h4>
+                    <p>Seamless offline-online integration, subscription programs, digital consultation</p>
+                </div>
+                
+                <div class="pillar">
+                    <h4>3️⃣ Vendor Partnerships</h4>
+                    <p>Strategic JBPs, exclusive launches, co-funded growth initiatives</p>
+                </div>
+            </div>
+
+            <div class="insight-card" style="margin-top: 40px; background: linear-gradient(135deg, #00A651 0%, #007A3D 100%);">
+                <h4>✅ Success Factors</h4>
+                <p><strong>Execution Excellence:</strong> Disciplined execution of assortment, pricing, and promotional strategies | <strong>Customer Obsession:</strong> Healthcare-first approach differentiates from pure retail | <strong>Agility:</strong> Monthly performance reviews, rapid course correction | <strong>Collaboration:</strong> Cross-functional alignment (Buying, Marketing, Operations, Digital)</p>
+            </div>
+        </div>
+
+        <!-- Slide 25: Closing Slide -->
+        <div class="slide title-slide">
+            <h1>🎯 Ready to Execute</h1>
+            <h2>2026 Growth Roadmap</h2>
+            <div class="subtitle" style="font-size: 32px; margin-top: 60px;">
+                Mom & Baby: +60% Growth<br>
+                Personal Care: +55% Growth
+            </div>
+            <div class="date" style="margin-top: 50px; font-size: 24px;">
+                Al Habib Pharmacy | Category Leadership 2026
+            </div>
+        </div>
+
     </div>
 
     <script>
-        const ctx = document.getElementById('marketChart').getContext('2d');
-        new Chart(ctx, {
+        // Mom & Baby Market Chart
+        const momBabyCtx = document.getElementById('momBabyMarketChart').getContext('2d');
+        new Chart(momBabyCtx, {
             type: 'bar',
             data: {
-                labels: ['2024', '2025', '2026'],
+                labels: ['2024', '2025E', '2026F'],
                 datasets: [{
-                    label: 'Market Value (USD Billions)',
-                    data: [1.49, 1.58, 1.67],
-                    backgroundColor: ['#E74C3C', '#3498DB', '#9B59B6'],
-                    borderRadius: 8,
-                    barPercentage: 0.65
+                    label: 'Market Value (USD Billion)',
+                    data: [1.49, 1.68, 1.90],
+                    backgroundColor: [
+                        'rgba(255, 107, 107, 0.8)',
+                        'rgba(78, 205, 196, 0.8)',
+                        'rgba(167, 112, 239, 0.8)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 107, 107, 1)',
+                        'rgba(78, 205, 196, 1)',
+                        'rgba(167, 112, 239, 1)'
+                    ],
+                    borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
-                    legend: { 
-                        display: true, 
-                        position: 'top', 
+                    legend: {
+                        display: true,
+                        position: 'top',
                         labels: {
-                            font: { size: 15, family: 'Poppins', weight: '600' },
-                            usePointStyle: true,
-                            padding: 12,
-                            color: '#333'
+                            font: { size: 14 }
                         }
                     },
-                    tooltip: {
-                        enabled: true,
-                        backgroundColor: 'rgba(0, 2, 0, 0.9)',
-                        titleColor: '#333',
-                        titleFont: { size: 16, weight: '700', family: 'Poppins' },
-                        bodyFont: { size: 14, weight: '400', family: 'Poppins' },
-                        bodyColor: '#666',
-                        padding: 14,
-                        cornerRadius: 8,
-                        displayColors: true,
-                        callbacks: {
-                            label: function(context) {
-                                return context.dataset.label + ': $' + context.parsed.y + ' Billion';
-                            }
-                        }
+                    title: {
+                        display: true,
+                        text: 'Saudi Arabia Mom & Baby Market Size Trend',
+                        font: { size: 18, weight: 'bold' }
                     }
                 },
                 scales: {
                     y: {
                         beginAtZero: true,
-                        max: 2,
-                        grid: { color: 'rgba(0,0,0,0.08)' },
                         ticks: {
-                            font: { size: 14, weight: '600' },
                             callback: function(value) {
                                 return '$' + value + 'B';
                             }
-                        },
-                        title: {
-                            display: true,
-                            text: 'Market Value (USD Billions)',
-                            font: { size: 15, weight: '600', family: 'Poppins' },
-                            color: '#1E5A7A'
-                        }
-                    },
-                    x: {
-                        grid: { display: false },
-                        ticks: { 
-                            font: { size: 14, weight: '600' },
-                            color: '#333'
                         }
                     }
                 }
             }
         });
+
+        // Personal Care Market Chart
+        const personalCareCtx = document.getElementById('personalCareMarketChart').getContext('2d');
+        new Chart(personalCareCtx, {
+            type: 'line',
+            data: {
+                labels: ['2024', '2025E', '2026F'],
+                datasets: [{
+                    label: 'Market Value (USD Billion)',
+                    data: [4.6, 6.8, 7.0],
+                    borderColor: 'rgba(252, 70, 107, 1)',
+                    backgroundColor: 'rgba(252, 70, 107, 0.2)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top',
+                        labels: {
+                            font: { size: 14 }
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Saudi Arabia Personal Care Market Size Trend',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value + 'B';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Al Habib Performance Chart
+        const alHabibCtx = document.getElementById('alHabibPerformanceChart').getContext('2d');
+        new Chart(alHabibCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Mom & Baby', 'Personal Care', 'Total'],
+                datasets: [
+                    {
+                        label: '2024 Actual',
+                        data: [13.5, 20.5, 34.0],
+                        backgroundColor: 'rgba(102, 126, 234, 0.8)'
+                    },
+                    {
+                        label: '2025 Actual',
+                        data: [17.3, 25.2, 42.5],
+                        backgroundColor: 'rgba(78, 205, 196, 0.8)'
+                    },
+                    {
+                        label: '2026 Target',
+                        data: [27.7, 39.0, 66.7],
+                        backgroundColor: 'rgba(255, 107, 53, 0.8)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Al Habib Performance Trajectory (Million SAR)',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + 'M SAR';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Mom & Baby Subcategory Chart
+        const momBabySubCtx = document.getElementById('momBabySubcategoryChart').getContext('2d');
+        new Chart(momBabySubCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Baby Nutrition (58%)', 'Baby Toiletries (15%)', 'Baby Diapers (11%)', 'Baby Accessories (10%)', 'Mom Care (6%)'],
+                datasets: [{
+                    data: [10.0, 2.7, 1.9, 1.6, 1.0],
+                    backgroundColor: [
+                        'rgba(255, 107, 107, 0.8)',
+                        'rgba(78, 205, 196, 0.8)',
+                        'rgba(167, 112, 239, 0.8)',
+                        'rgba(252, 186, 3, 0.8)',
+                        'rgba(102, 126, 234, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Mom & Baby 2025 Mix (17.3M SAR)',
+                        font: { size: 16, weight: 'bold' }
+                    }
+                }
+            }
+        });
+
+        // Personal Care Subcategory Chart
+        const personalCareSubCtx = document.getElementById('personalCareSubcategoryChart').getContext('2d');
+        new Chart(personalCareSubCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Oral Care (35%)', 'Bath & Body (33%)', 'Lady Care (26%)', 'Hygiene (3%)', 'Men Care (3%)'],
+                datasets: [{
+                    data: [8.8, 8.4, 6.4, 0.8, 0.8],
+                    backgroundColor: [
+                        'rgba(252, 70, 107, 0.8)',
+                        'rgba(17, 153, 142, 0.8)',
+                        'rgba(167, 112, 239, 0.8)',
+                        'rgba(252, 186, 3, 0.8)',
+                        'rgba(63, 94, 251, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Personal Care 2025 Mix (25.2M SAR)',
+                        font: { size: 16, weight: 'bold' }
+                    }
+                }
+            }
+        });
+
+        // Gap Analysis Chart
+        const gapCtx = document.getElementById('gapAnalysisChart').getContext('2d');
+        new Chart(gapCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Mom & Baby', 'Personal Care'],
+                datasets: [
+                    {
+                        label: '2025 Actual',
+                        data: [17.3, 25.2],
+                        backgroundColor: 'rgba(78, 205, 196, 0.8)'
+                    },
+                    {
+                        label: 'Gap to Target',
+                        data: [10.4, 13.8],
+                        backgroundColor: 'rgba(255, 107, 53, 0.8)'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    title: {
+                        display: true,
+                        text: 'Growth Gap to 2026 Target (Million SAR)',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                },
+                scales: {
+                    x: {
+                        stacked: true
+                    },
+                    y: {
+                        stacked: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + 'M';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Building Blocks Waterfall Chart
+        const buildingBlocksCtx = document.getElementById('buildingBlocksChart').getContext('2d');
+        new Chart(buildingBlocksCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2025 Base', 'Volume Growth', 'Price & Mix', 'Assortment', 'Promo Effectiveness', 'Vendor Funding', 'Conversion', '2026 Target'],
+                datasets: [{
+                    label: 'Total Sales (Million SAR)',
+                    data: [42.5, 51.0, 56.1, 60.4, 63.1, 64.9, 66.7, 66.7],
+                    backgroundColor: [
+                        'rgba(78, 205, 196, 0.8)',
+                        'rgba(167, 112, 239, 0.6)',
+                        'rgba(255, 107, 107, 0.6)',
+                        'rgba(252, 186, 3, 0.6)',
+                        'rgba(102, 126, 234, 0.6)',
+                        'rgba(17, 153, 142, 0.6)',
+                        'rgba(252, 70, 107, 0.6)',
+                        'rgba(255, 107, 53, 0.8)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: '2026 Growth Building Blocks (Million SAR)',
+                        font: { size: 18, weight: 'bold' }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value + 'M';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Navigation Dots Logic
+        const slideContainer = document.querySelector('.slide-container');
+        const slides = document.querySelectorAll('.slide');
+        const navDotsContainer = document.getElementById('navDots');
+
+        // Create dots
+        slides.forEach((slide, index) => {
+            const dot = document.createElement('div');
+            dot.classList.add('nav-dot');
+            if (index === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => {
+                slide.scrollIntoView({ behavior: 'smooth' });
+            });
+            navDotsContainer.appendChild(dot);
+        });
+
+        const dots = document.querySelectorAll('.nav-dot');
+
+        // Update active dot on scroll
+        slideContainer.addEventListener('scroll', () => {
+            const scrollPosition = slideContainer.scrollTop;
+            const windowHeight = window.innerHeight;
+            
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+
+                if (scrollPosition >= slideTop - windowHeight / 2 && scrollPosition < slideBottom - windowHeight / 2) {
+                    dots.forEach(d => d.classList.remove('active'));
+                    dots[index].classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            root: slideContainer,
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const elements = entry.target.querySelectorAll('h1, h2, h3, .kpi-card, .chart-container, .insight-card, .column, .pillar, .block, .competitive-matrix');
+                    elements.forEach((el, index) => {
+                        el.classList.add('animate-in');
+                        // Stagger animations
+                        if (index % 3 === 1) el.classList.add('delay-1');
+                        if (index % 3 === 2) el.classList.add('delay-2');
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        slides.forEach(slide => {
+            observer.observe(slide);
+        });
+
+        // Navigation Buttons Logic
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        function getCurrentSlideIndex() {
+            let currentSlideIndex = 0;
+            const scrollPosition = slideContainer.scrollTop;
+            const windowHeight = window.innerHeight;
+            
+            slides.forEach((slide, index) => {
+                const slideTop = slide.offsetTop;
+                const slideBottom = slideTop + slide.offsetHeight;
+                if (scrollPosition >= slideTop - windowHeight / 2 && scrollPosition < slideBottom - windowHeight / 2) {
+                    currentSlideIndex = index;
+                }
+            });
+            return currentSlideIndex;
+        }
+
+        function updateNavButtonsState() {
+            const currentIndex = getCurrentSlideIndex();
+            prevBtn.disabled = currentIndex === 0;
+            nextBtn.disabled = currentIndex === slides.length - 1;
+        }
+
+        prevBtn.addEventListener('click', () => {
+            const currentIndex = getCurrentSlideIndex();
+            if (currentIndex > 0) {
+                slides[currentIndex - 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            const currentIndex = getCurrentSlideIndex();
+            if (currentIndex < slides.length - 1) {
+                slides[currentIndex + 1].scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // Update buttons state on scroll
+        slideContainer.addEventListener('scroll', updateNavButtonsState);
+        // Initial check
+        updateNavButtonsState();
+
     </script>
 </body>
 </html>
-
-
